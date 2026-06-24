@@ -1,0 +1,56 @@
+version: "3.9"
+
+services:
+
+  # -------------------------
+  # Node.js Backend
+  # -------------------------
+  task-backend:
+    image: task-backend
+    container_name: task-backend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  # -------------------------
+  # Spring Boot Backend
+  # -------------------------
+  spring-backend:
+    image: spring-task-backend
+    container_name: spring-task-backend
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+
+  # -------------------------
+  # OAuth2 Proxy (Auth Layer)
+  # -------------------------
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:latest
+    container_name: oauth2-proxy
+    ports:
+      - "4180:4180"
+    volumes:
+      - ./oauth2-proxy/oauth2-proxy.cfg.example:/etc/oauth2-proxy.cfg
+    command:
+      - --config=/etc/oauth2-proxy.cfg
+    restart: unless-stopped
+
+  # -------------------------
+  # Keycloak (Identity Provider)
+  # -------------------------
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: keycloak
+    ports:
+      - "9090:8080"
+    command:
+      - start-dev
+    restart: unless-stopped
+
+# -------------------------
+# Internal network (optional but clean)
+# -------------------------
+networks:
+  default:
+    name: secure-task-network

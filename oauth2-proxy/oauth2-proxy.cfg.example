@@ -1,0 +1,44 @@
+http_address = "0.0.0.0:4180"
+
+provider = "oidc"
+
+# Identity Provider (Keycloak / OIDC)
+oidc_issuer_url = "http://YOUR_KEYCLOAK_HOST:9090/realms/YOUR_REALM"
+
+client_id = "YOUR_CLIENT_ID"
+client_secret = "YOUR_CLIENT_SECRET"
+
+redirect_url = "http://YOUR_HOST:8080/oauth2/callback"
+
+# Cookie settings
+cookie_secure = false
+cookie_secret = "YOUR_COOKIE_SECRET"
+cookie_samesite = "lax"
+
+reverse_proxy = true
+insecure_oidc_allow_unverified_email = true
+
+email_domains = ["*"]
+
+# Upstreams (optional)
+# upstreams = ["static://200"]
+
+set_xauthrequest = true
+pass_user_headers = true
+
+pass_access_token = false
+pass_authorization_header = false
+pass_basic_auth = false
+
+# Optional OIDC claims
+# oidc_email_claim = "email"
+# oidc_groups_claim = "groups"
+# scope = "openid profile email"
+
+# Logout / redirect configuration
+whitelist_domains = [
+  "YOUR_HOST:8080",
+  "YOUR_KEYCLOAK_HOST:9090"
+]
+
+cookie_refresh = "1m"
